@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="O'Shane Coates — Graphic Designer & Digital Consultant" />
+  <title>O'Shane Coates | Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#101826;
+      --card:#0f1724;
+      --text:#e6edf3;
+      --muted:#9fb0c0;
+      --line:rgba(255,255,255,.10);
+      --accent:#5eead4;
+      --accent2:#60a5fa;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius:16px;
+      --max: 1080px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(94,234,212,.10), transparent 60%),
+        radial-gradient(900px 500px at 80% 30%, rgba(96,165,250,.12), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+
+    a{color:inherit; text-decoration:none}
+    a:hover{opacity:.9}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 64px}
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px 18px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .id h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:.3px;
+    }
+    .id p{margin:8px 0 0; color:var(--muted)}
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .pill{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+    }
+
+    .cta{display:flex; flex-direction:column; gap:10px; align-items:flex-end}
+    .btns{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn.primary{
+      border-color: rgba(94,234,212,.35);
+      background: linear-gradient(180deg, rgba(94,234,212,.16), rgba(94,234,212,.08));
+    }
+    .btn .tag{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      border-left:1px solid var(--line);
+      padding-left:10px;
+    }
+    .small{font-size:12px; color:var(--muted); text-align:right; max-width:320px}
+
+    /* Grid */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    @media (max-width: 920px){
+      header{flex-direction:column}
+      .cta{align-items:flex-start}
+      .grid{grid-template-columns: 1fr}
+      .small{text-align:left}
+    }
+
+    section{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius:var(--radius);
+      padding:18px;
+    }
+    section h2{
+      margin:0 0 12px;
+      font-size:16px;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(94,234,212,.08);
+    }
+
+    .muted{color:var(--muted)}
+    .split{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+    .kpi{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      padding:8px 10px;
+      border:1px dashed rgba(255,255,255,.14);
+      border-radius:12px;
+      background:rgba(0,0,0,.16);
+    }
+
+    /* Timeline / cards */
+    .role{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(0,0,0,.14);
+      margin-top:12px;
+    }
+    .role:first-of-type{margin-top:0}
+    .role h3{margin:0; font-size:14px}
+    .meta{
+      margin:6px 0 0;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      color:var(--muted);
+      font-size:12px;
+      font-family:var(--mono);
+    }
+    ul{margin:10px 0 0; padding-left:18px}
+    li{margin:6px 0; color:var(--text)}
+    li span{color:var(--muted)}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:18px;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.02);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:12px;
+    }
+    code.inline{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- HERO -->
+    <header>
+      <div class="id">
+        <h1>O’Shane Coates</h1>
+        <p class="muted">
+          Graphic Designer / Digital Consultant • Motion + Web (UX/UI) • Jamaica
+        </p>
+
+        <div class="pillrow">
+          <span class="pill">Phoenix Park Village, St. Catherine</span>
+          <span class="pill">Phone: 876 532 9622</span>
+          <span class="pill">Email: coatesc92@gmail.com</span>
+        </div>
+
+        <p class="muted" style="margin-top:14px; max-width: 64ch;">
+          Avid team player who is constantly striving to learn more, challenge creative limits,
+          and create solutions that effectively meet and exceed team and company goals.
+        </p>
+      </div>
+
+      <div class="cta">
+        <div class="btns">
+          <!-- Replace # with your real links -->
+          <a class="btn primary" href="#" target="_blank" rel="noreferrer">
+            View Portfolio <span class="tag">/work</span>
+          </a>
+          <a class="btn" href="#" target="_blank" rel="noreferrer">
+            GitHub <span class="tag">/github</span>
+          </a>
+          <a class="btn" href="mailto:coatesc92@gmail.com">
+            Contact <span class="tag">/email</span>
+          </a>
+        </div>
+        <div class="small">
+          Tip: Host this page on GitHub Pages by naming it <code class="inline">index.html</code>
+          in a repo, then enable Pages in repo settings.
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT COLUMN -->
+      <main style="display:flex; flex-direction:column; gap:18px;">
+        <!-- Experience -->
+        <section>
+          <h2><span class="dot"></span> Experience</h2>
+
+          <div class="role">
+            <div class="split">
+              <h3>Vistaprint — Graphic Designer / Digital Consultant</h3>
+              <span class="kpi">2014–2019</span>
+            </div>
+            <ul>
+              <li>Created professional marketing materials for <span>digital and print media</span>.</li>
+              <li>Developed scalable design packages for <span>traditional + digital campaigns</span>.</li>
+              <li>Created brand designs, logos, and marketing collateral for <span>print and digital use</span>.</li>
+              <li>Designed interactive templates for the <span>Vistaprint Corporate Proshop web design tool</span>.</li>
+              <li>Supported local & international design teams as an <span>InDesign XMPIE subject-matter expert</span>.</li>
+              <li>Improved workflow via research and process solutions; provided <span>troubleshooting and mentorship</span>.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="split">
+              <h3>Paper Boy JA</h3>
+              <span class="kpi">2019–2020</span>
+            </div>
+            <ul>
+              <li>Recreated artwork from low-resolution to high-resolution for <span>digital and print publishing</span>.</li>
+              <li>Operated small and large format printers to produce <span>high-volume print collateral</span>.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="split">
+              <h3>Market Me Jamaica — Graphic/Production Designer & Printer Technician</h3>
+              <span class="kpi">2021–2023</span>
+            </div>
+            <ul>
+              <li>Created marketing designs for <span>digital media</span> and <span>large/small format printing</span>.</li>
+              <li>Liaised with account executives/managers to develop and execute <span>graphic solutions</span>.</li>
+              <li>Managed client brand assets and version control in <span>organized repositories</span>.</li>
+              <li>Provided consultation to coordinate design strategies aligned to <span>desired business goals</span>.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="split">
+              <h3>Lead Graphic Designer — Selected Project Highlights</h3>
+              <span class="kpi">Case Studies</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Oshun Cosmetics:</strong> Built visual identity + digital presence using audience research,
+                stakeholder alignment, and a cohesive design system for social + web rollout.
+              </li>
+              <li>
+                <strong>Louis Industrial (LIG):</strong> Strengthened brand identity via a comprehensive brand guide
+                and design system to standardize presentation and improve brand recall.
+              </li>
+              <li>
+                <strong>Caribbean Passion (2021–2023):</strong> Evolved social identity and extended the system into
+                product packaging; led label designs for sausage, ham, and bacon lines.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section>
+          <h2><span class="dot"></span> Skills</h2>
+          <div class="chips">
+            <span class="chip">Customer Service</span>
+            <span class="chip">Illustration</span>
+            <span class="chip">Graphic Design</span>
+            <span class="chip">Motion Graphics</span>
+            <span class="chip">3D Modeling</span>
+            <span class="chip">Web Design (UX/UI)</span>
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT COLUMN -->
+      <aside style="display:flex; flex-direction:column; gap:18px;">
+        <!-- Tools -->
+        <section>
+          <h2><span class="dot"></span> Tools</h2>
+          <div class="chips">
+            <span class="chip">Adobe Photoshop</span>
+            <span class="chip">Adobe InDesign</span>
+            <span class="chip">Adobe Illustrator</span>
+            <span class="chip">Adobe After Effects</span>
+            <span class="chip">Adobe XD</span>
+            <span class="chip">Adobe Premiere Pro</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Asana</span>
+            <span class="chip">WordPress CMS</span>
+            <span class="chip">Visual Studio Code</span>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section>
+          <h2><span class="dot"></span> Education</h2>
+          <div class="role">
+            <h3>Penn Foster College — Computer Graphic Artist Diploma</h3>
+            <p class="meta">2019</p>
+          </div>
+          <div class="role">
+            <h3>Udemy — UX/UI Bootcamp Certificate</h3>
+            <p class="meta">2020</p>
+          </div>
+          <div class="role">
+            <h3>Coursera — Foundations in UX Design Certificate</h3>
+            <p class="meta">2022</p>
+          </div>
+        </section>
+
+        <!-- Achievements -->
+        <section>
+          <h2><span class="dot"></span> Achievements</h2>
+          <div class="role">
+            <h3>St James High — CXC (9)</h3>
+            <p class="meta">2009</p>
+          </div>
+          <p class="muted" style="margin:12px 0 0;">References available upon request.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      <div>© <span id="y"></span> O’Shane Coates • Built for GitHub Pages</div>
+      <div class="muted">Edit links: portfolio / github / socials in the header buttons</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
